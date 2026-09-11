@@ -81,7 +81,7 @@ T1 tokens + fonts
 - [x] T11: Skills section
 - [x] T12: Work grid with category filter
 - [x] T13: Work detail route
-- [ ] T14: Experience timeline
+- [x] T14: Experience timeline
 - [ ] T15: Contact section
 
 ### Checkpoint B: Home page complete

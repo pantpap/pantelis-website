@@ -1,0 +1,38 @@
+@if (entries().length > 0) {
+  <section id="experience" aria-labelledby="experience-heading" class="scroll-mt-20 py-24 md:py-32">
+    <div class="site-container">
+      <div class="flex flex-col gap-4">
+        <p class="eyebrow">04 &mdash; Experience</p>
+        <h2 id="experience-heading" class="max-w-[18ch] font-display text-step-4">
+          Where the work happened.
+        </h2>
+      </div>
+
+      <ol class="mt-14 flex flex-col" appReveal [appRevealStagger]="80">
+        @for (entry of entries(); track entry.company + entry.start) {
+          <li
+            data-experience-entry
+            class="grid gap-3 border-t border-line py-8 lg:grid-cols-12 lg:gap-8"
+          >
+            <p class="eyebrow lg:col-span-3">
+              <time [attr.datetime]="entry.start">{{ label(entry.start) }}</time>
+              <span aria-hidden="true"> &ndash; </span>
+              @if (entry.end) {
+                <time [attr.datetime]="entry.end">{{ label(entry.end) }}</time>
+              } @else {
+                <span>Present</span>
+              }
+            </p>
+
+            <div class="lg:col-span-5">
+              <h3 class="font-display text-step-2">{{ entry.title }}</h3>
+              <p class="mt-2 text-muted">{{ entry.company }} &middot; {{ entry.location }}</p>
+            </div>
+
+            <p class="text-muted lg:col-span-4">{{ entry.impact }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+}

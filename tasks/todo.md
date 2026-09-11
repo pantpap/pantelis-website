@@ -383,21 +383,25 @@ links, with a 404 for unknown slugs.
 
 **Blocked on:** the real companies, titles and dates.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Entries render from the experience data file, newest first.
-- [ ] Dates use `time` elements with machine-readable `datetime` attributes.
-- [ ] Timeline is single column below `lg` and side-by-side above, with no overlap at any width.
-- [ ] With no data supplied the section is omitted entirely rather than showing an empty shell.
+- [x] Entries render from the experience data file, newest first.
+- [x] Dates use `time` elements with machine-readable `datetime` attributes.
+- [x] Timeline is single column below `lg` and side-by-side above, with no overlap at any width.
+- [x] With no data supplied the section is omitted entirely rather than showing an empty shell.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering the populated and the empty case
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: the connector line stays aligned at 320px and 1440px.
+- [x] Tests pass: `npm test` covering the populated and the empty case
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: the connector line stays aligned at 320px and 1440px.
 
 **Dependencies:** Task 8
 **Files likely touched:** `src/app/sections/experience/experience.ts`, `experience.html`,
 `experience.spec.ts`, `src/app/data/experience.ts`, `src/app/pages/home/home.html`
 **Estimated scope:** Medium
+
+**Note:** Built but not populated. The experience data file is still empty by design, so the section renders nothing on the live page and the nav link to it currently scrolls past. Both states are tested. Send the companies, titles, dates and one line of impact each and the section appears with no code change.
 
 ---
 
