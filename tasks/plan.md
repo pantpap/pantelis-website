@@ -79,7 +79,7 @@ T1 tokens + fonts
 - [x] T9: Hero section
 - [x] T10: About section and stack marquee
 - [x] T11: Skills section
-- [ ] T12: Work grid with category filter
+- [x] T12: Work grid with category filter
 - [ ] T13: Work detail route
 - [ ] T14: Experience timeline
 - [ ] T15: Contact section

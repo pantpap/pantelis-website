@@ -329,21 +329,25 @@ the skills data file.
 
 **Description:** The project grid with a reusable project card and a client-side category filter.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Grid collapses three columns to two to one, cards never below a readable measure.
-- [ ] Filter buttons are real buttons, announce the active state, and are keyboard operable.
-- [ ] With JavaScript disabled all projects are visible and the filter degrades to nothing harmful.
-- [ ] Every card links to its own project URL.
+- [x] Grid collapses three columns to two to one, cards never below a readable measure.
+- [x] Filter buttons are real buttons, announce the active state, and are keyboard operable.
+- [x] With JavaScript disabled all projects are visible and the filter degrades to nothing harmful.
+- [x] Every card links to its own project URL.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering filtering and card count
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: filter by keyboard only, confirm the active state is announced.
+- [x] Tests pass: `npm test` covering filtering and card count
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: filter by keyboard only, confirm the active state is announced.
 
 **Dependencies:** Task 8
 **Files likely touched:** `src/app/sections/work/work.ts`, `work.html`, `work.spec.ts`,
 `src/app/ui/project-card/project-card.ts`, `project-card.html`
 **Estimated scope:** Medium
+
+**Note:** Without JavaScript the prerendered HTML carries all six cards and the filter buttons simply do nothing, which is the intended degradation. Cards use an inset pseudo-element so the whole card is clickable while only the title is a link, keeping one tab stop per project.
 
 ---
 

@@ -1,0 +1,39 @@
+<section id="work" aria-labelledby="work-heading" class="scroll-mt-20 py-24 md:py-32">
+  <div class="site-container">
+    <div class="flex flex-col gap-4">
+      <p class="eyebrow">03 &mdash; Work</p>
+      <h2 id="work-heading" class="max-w-[18ch] font-display text-step-4">
+        Selected projects.
+      </h2>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+      @for (filter of filters; track filter) {
+        <button
+          type="button"
+          [attr.data-filter]="filter"
+          [attr.aria-pressed]="active() === filter"
+          (click)="select(filter)"
+          class="inline-flex min-h-11 items-center rounded-pill border px-5 font-mono text-xs tracking-widest uppercase transition-colors duration-200"
+          [class.border-accent]="active() === filter"
+          [class.text-accent]="active() === filter"
+          [class.border-line]="active() !== filter"
+          [class.text-muted]="active() !== filter"
+        >
+          {{ filter }}
+        </button>
+      }
+    </div>
+
+    <div
+      data-work-grid
+      class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      appReveal
+      [appRevealStagger]="80"
+    >
+      @for (project of visible(); track project.slug) {
+        <app-project-card class="relative block" [project]="project" />
+      }
+    </div>
+  </div>
+</section>
