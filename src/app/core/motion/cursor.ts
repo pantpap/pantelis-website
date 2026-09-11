@@ -48,7 +48,7 @@ export class Cursor implements OnInit, OnDestroy {
     this.enabled.set(true);
     this.document.documentElement.setAttribute('data-custom-cursor', '');
     this.document.addEventListener('pointermove', this.onMove, { passive: true });
-    this.document.addEventListener('pointerover', this.onOver, { passive: true });
+    // this.document.addEventListener('pointerover', this.onOver, { passive: true });
     this.document.addEventListener('pointerout', this.onOut, { passive: true });
   }
 
@@ -58,7 +58,7 @@ export class Cursor implements OnInit, OnDestroy {
     }
 
     this.document.removeEventListener('pointermove', this.onMove);
-    this.document.removeEventListener('pointerover', this.onOver);
+    // this.document.removeEventListener('pointerover', this.onOver);
     this.document.removeEventListener('pointerout', this.onOut);
     this.document.documentElement.removeAttribute('data-custom-cursor');
   }
