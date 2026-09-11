@@ -265,6 +265,16 @@
 }
 
 /* Long-form post body. Rendered from markdown at build time. */
+/* Only applied when the Cursor component decides it is safe: fine pointer,
+   no reduced-motion preference, JavaScript running. Focus styling is untouched. */
+@layer base {
+  html[data-custom-cursor],
+  html[data-custom-cursor] a,
+  html[data-custom-cursor] button {
+    cursor: none;
+  }
+}
+
 @utility prose {
   max-width: 68ch;
 

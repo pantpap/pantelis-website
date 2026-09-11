@@ -101,7 +101,7 @@ T1 tokens + fonts
 
 ### Phase 4: Polish and verification (T19–T23)
 - [x] T19: SEO metadata, Open Graph, sitemap and robots
-- [ ] T20: Custom cursor, fine pointers only
+- [x] T20: Custom cursor, fine pointers only
 - [ ] T21: Responsive audit across all breakpoints
 - [ ] T22: Accessibility audit
 - [ ] T23: Performance pass and Lighthouse run

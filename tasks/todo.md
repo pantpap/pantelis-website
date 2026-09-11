@@ -573,21 +573,25 @@ generated `sitemap.xml` and `robots.txt`.
 **Description:** The dot and ring cursor from the reference aesthetic, strictly gated so it never
 degrades usability.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Active only under `(pointer: fine)` and disabled under reduced motion.
-- [ ] Never replaces or hides the native focus ring.
-- [ ] Grows over interactive elements and adds no layout cost, using transform only.
-- [ ] Absent entirely on touch devices, with no leftover event listeners.
+- [x] Active only under `(pointer: fine)` and disabled under reduced motion.
+- [x] Never replaces or hides the native focus ring.
+- [x] Grows over interactive elements and adds no layout cost, using transform only.
+- [x] Absent entirely on touch devices, with no leftover event listeners.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering the coarse pointer and reduced-motion paths
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: no cursor artefacts on a touch device emulation.
+- [x] Tests pass: `npm test` covering the coarse pointer and reduced-motion paths
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: no cursor artefacts on a touch device emulation.
 
 **Dependencies:** Task 19
 **Files likely touched:** `src/app/core/motion/cursor.ts`, `cursor.html`, `cursor.spec.ts`,
 `src/app/app.html`
 **Estimated scope:** Small
+
+**Note:** The cursor override is an attribute the component adds at runtime and removes on destroy, so a visitor without JavaScript, on a touch device, or with reduced motion never loses the native pointer. Nothing in it touches focus styling.
 
 ---
 
