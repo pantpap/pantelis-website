@@ -304,20 +304,24 @@ band of stack keywords.
 **Description:** Grouped capability cards covering frontend, backend, tooling and practices, driven by
 the skills data file.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Skill groups render from data with no hardcoded lists in the template.
-- [ ] Cards reflow from one to two to four columns across the breakpoints.
-- [ ] Stack tags use the teal token, never colour alone to convey meaning.
+- [x] Skill groups render from data with no hardcoded lists in the template.
+- [x] Cards reflow from one to two to four columns across the breakpoints.
+- [x] Stack tags use the teal token, never colour alone to convey meaning.
 
 **Verification:**
-- [ ] Tests pass: `npm test` asserting one card per group
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: cards keep a readable measure at every breakpoint.
+- [x] Tests pass: `npm test` asserting one card per group
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: cards keep a readable measure at every breakpoint.
 
 **Dependencies:** Task 8
 **Files likely touched:** `src/app/sections/skills/skills.ts`, `skills.html`, `skills.spec.ts`,
 `src/app/pages/home/home.html`
 **Estimated scope:** Small
+
+**Note:** Teal tags carry no meaning on their own: every tag is its own label in text, so colour is decoration rather than information. The hairline grid is a 1px gap over a border-coloured background, which keeps the cards aligned at every column count.
 
 ---
 

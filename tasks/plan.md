@@ -78,7 +78,7 @@ T1 tokens + fonts
 - [x] T8: Content models and data files
 - [x] T9: Hero section
 - [x] T10: About section and stack marquee
-- [ ] T11: Skills section
+- [x] T11: Skills section
 - [ ] T12: Work grid with category filter
 - [ ] T13: Work detail route
 - [ ] T14: Experience timeline

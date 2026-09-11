@@ -1,0 +1,32 @@
+<section id="skills" aria-labelledby="skills-heading" class="scroll-mt-20 py-24 md:py-32">
+  <div class="site-container">
+    <div class="flex flex-col gap-4">
+      <p class="eyebrow">02 &mdash; Skills</p>
+      <h2 id="skills-heading" class="max-w-[20ch] font-display text-step-4">
+        What I reach for, and why.
+      </h2>
+    </div>
+
+    <div
+      data-skill-grid
+      class="mt-14 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+      appReveal
+    >
+      @for (group of groups; track group.id) {
+        <article data-skill-group class="flex flex-col gap-4 bg-bg p-7">
+          <h3 class="font-display text-step-2">{{ group.title }}</h3>
+          <p class="text-sm text-muted">{{ group.description }}</p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            @for (item of group.items; track item) {
+              <li
+                class="rounded-pill border border-line px-3 py-1.5 font-mono text-xs tracking-wide text-accent-2"
+              >
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>
