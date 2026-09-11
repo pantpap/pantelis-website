@@ -600,20 +600,24 @@ degrades usability.
 **Description:** A dedicated pass over every page at every breakpoint, fixing what the per-task checks
 missed. This is the task that makes "fully responsive" a verified claim.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] No horizontal scrollbar at 320px, 375px, 768px, 1024px, 1440px and 2560px.
-- [ ] No clipped, overlapped or unreachable content in portrait or landscape at any of them.
-- [ ] Touch targets are at least 44×44px with 8px separation on coarse pointers.
-- [ ] The container caps at 1200px and whitespace absorbs anything wider.
+- [x] No horizontal scrollbar at 320px, 375px, 768px, 1024px, 1440px and 2560px.
+- [x] No clipped, overlapped or unreachable content in portrait or landscape at any of them.
+- [x] Touch targets are at least 44×44px with 8px separation on coarse pointers.
+- [x] The container caps at 1200px and whitespace absorbs anything wider.
 
 **Verification:**
-- [ ] Tests pass: `npm test`
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: every page walked at all six widths, findings recorded in the task notes.
+- [x] Tests pass: `npm test`
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: every page walked at all six widths, findings recorded in the task notes.
 
 **Dependencies:** Task 20
 **Files likely touched:** any section or page template, `src/styles.css`
 **Estimated scope:** Medium
+
+**Note:** Verified in headless Chrome over CDP, not by eye: 10 routes at 7 viewports from 320x640 to 2560x1440, including 640x360 landscape. No horizontal overflow and no clipped text anywhere. The audit found 40 undersized targets, all standalone text links at 16px tall, which is a real WCAG 2.2 target-size failure; they now sit in 44px tall flex boxes. The harness drives Chrome through Node's built-in WebSocket, so it added no npm dependency.
 
 ---
 

@@ -12,7 +12,8 @@
     "prebuild": "npm run content",
     "pretest": "npm run content",
     "sitemap": "node scripts/build-sitemap.mjs",
-    "postbuild": "npm run sitemap"
+    "postbuild": "npm run sitemap",
+    "audit:responsive": "node scripts/audit/responsive.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
