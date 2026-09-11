@@ -1,5 +1,46 @@
 @import 'tailwindcss';
 
+/* Self-hosted latin subsets. Downloaded by scripts/fetch-fonts.mjs.
+   Same origin, so they need no extra connection and can be preloaded. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Metric-matched fallback so the swap to Fraunces neither shifts the layout nor
+   repaints the hero at a different size, which is what was pushing LCP past FCP.
+   Numbers measured with scripts/audit/font-metrics.mjs. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src:
+    local('Georgia'),
+    local('Times New Roman');
+  size-adjust: 87.16%;
+  ascent-override: 112.4%;
+  descent-override: 29.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 /* ---------------------------------------------------------------------------
    Design tokens. Raw palette values live on :root so a theme switch is a
    variable swap, never a rewrite. Dark is the default; light follows the
@@ -31,7 +72,7 @@
   --t-step-5: clamp(2.4rem, 1.6rem + 3.6vw, 4.5rem);
   --t-hero: clamp(3rem, 1.7rem + 6.4vw, 7rem);
 
-  --font-display-stack: 'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-display-stack: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman', serif;
   --font-sans-stack: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
     Arial, sans-serif;
   --font-mono-stack: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;

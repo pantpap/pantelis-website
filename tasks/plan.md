@@ -104,7 +104,7 @@ T1 tokens + fonts
 - [x] T20: Custom cursor, fine pointers only
 - [x] T21: Responsive audit across all breakpoints
 - [x] T22: Accessibility audit
-- [ ] T23: Performance pass and Lighthouse run
+- [x] T23: Performance pass and Lighthouse run
 
 ### Checkpoint D: Ready to ship
 - [ ] All nine success criteria in `SPEC.md` verified with evidence

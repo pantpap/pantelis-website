@@ -2,10 +2,11 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { createGzip } from 'node:zlib';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript',
+  '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
@@ -14,7 +15,7 @@ const TYPES = {
   '.json': 'application/json',
 };
 
-export function serve(rootDir) {
+export function serve(rootDir, port = 0) {
   const server = createServer((request, response) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
     let file = join(rootDir, normalize(decodeURIComponent(url.pathname)));
@@ -34,12 +35,23 @@ export function serve(rootDir) {
       return;
     }
 
-    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
+    // Compress like a real host would, so measured transfer sizes mean something.
+    const type = TYPES[extname(file)] ?? 'application/octet-stream';
+    const compressible = /^(text\/|application\/(javascript|json|xml)|image\/svg)/.test(type);
+    const wantsGzip = /\bgzip\b/.test(request.headers['accept-encoding'] ?? '');
+
+    if (compressible && wantsGzip) {
+      response.writeHead(200, { 'content-type': type, 'content-encoding': 'gzip', vary: 'Accept-Encoding' });
+      createReadStream(file).pipe(createGzip()).pipe(response);
+      return;
+    }
+
+    response.writeHead(200, { 'content-type': type });
     createReadStream(file).pipe(response);
   });
 
   return new Promise((resolve) => {
-    server.listen(0, '127.0.0.1', () => {
+    server.listen(port, '127.0.0.1', () => {
       const { port } = server.address();
       resolve({ origin: `http://127.0.0.1:${port}`, close: () => server.close() });
     });

@@ -15,7 +15,8 @@
     "postbuild": "npm run sitemap",
     "audit:responsive": "node scripts/audit/responsive.mjs",
     "audit:a11y": "node scripts/audit/a11y.mjs",
-    "audit": "npm run audit:responsive && npm run audit:a11y"
+    "audit": "npm run audit:responsive && npm run audit:a11y && npm run audit:perf",
+    "audit:perf": "node scripts/audit/perf.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
