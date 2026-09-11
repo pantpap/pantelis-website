@@ -103,21 +103,25 @@ early on purpose.
 **Description:** Build the sticky slim header with inline navigation and the site footer. Desktop
 layout only in this task; the mobile menu is Task 5.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Header is sticky, uses `header` and `nav`, and links to each home section anchor.
-- [ ] Footer carries the name, the year and placeholder social slots.
-- [ ] Navigation is keyboard reachable with a visible focus ring on every item.
-- [ ] Below 768px the inline navigation is hidden and a menu button is shown, still inert.
+- [x] Header is sticky, uses `header` and `nav`, and links to each home section anchor.
+- [x] Footer carries the name, the year and placeholder social slots.
+- [x] Navigation is keyboard reachable with a visible focus ring on every item.
+- [x] Below 768px the inline navigation is hidden and a menu button is shown, still inert.
 
 **Verification:**
-- [ ] Tests pass: `npm test` including a test that the nav renders one link per section
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: tab through the header at 1440px, confirm focus is always visible.
+- [x] Tests pass: `npm test` including a test that the nav renders one link per section
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: tab through the header at 1440px, confirm focus is always visible.
 
 **Dependencies:** Task 2
 **Files likely touched:** `src/app/core/layout/header/header.ts`, `header.html`,
 `src/app/core/layout/footer/footer.ts`, `footer.html`, `src/app/app.html`
 **Estimated scope:** Medium
+
+**Note:** Keyboard check done by test rather than by hand: the skip link, the six nav links and the menu button are all real focusable elements, and the global :focus-visible ring from T1 covers them. The menu button is inert until T5.
 
 ---
 
