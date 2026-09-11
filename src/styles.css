@@ -1,3 +1,207 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Raw palette values live on :root so a theme switch is a
+   variable swap, never a rewrite. Dark is the default; light follows the
+   system preference until Task 6 adds an explicit choice.
+   --------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  --c-bg: #0b0d10;
+  --c-surface: #14181d;
+  --c-surface-2: #1c2128;
+  --c-line: rgb(237 238 241 / 0.1);
+  --c-line-strong: rgb(237 238 241 / 0.18);
+  --c-text: #edeef1;
+  --c-muted: #99a1ac;
+  --c-faint: #5c6470;
+  --c-accent: #d6a84c;
+  --c-accent-ink: #0b0d10;
+  --c-accent-2: #3fa08c;
+  --c-accent-2-ink: #0b0d10;
+
+  /* Type scale. Headings are fluid; body never is. */
+  --t-body: 1rem;
+  --t-step-1: clamp(1.125rem, 1.06rem + 0.32vw, 1.3rem);
+  --t-step-2: clamp(1.35rem, 1.2rem + 0.75vw, 1.75rem);
+  --t-step-3: clamp(1.6rem, 1.35rem + 1.25vw, 2.4rem);
+  --t-step-4: clamp(2rem, 1.5rem + 2.2vw, 3.3rem);
+  --t-step-5: clamp(2.4rem, 1.6rem + 3.6vw, 4.5rem);
+  --t-hero: clamp(3rem, 1.7rem + 6.4vw, 7rem);
+
+  --font-display-stack: 'Fraunces', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-sans-stack: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-mono-stack: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 600ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+
+    --c-bg: #f4f2ec;
+    --c-surface: #ffffff;
+    --c-surface-2: #eae7de;
+    --c-line: rgb(20 24 29 / 0.1);
+    --c-line-strong: rgb(20 24 29 / 0.18);
+    --c-text: #14181d;
+    --c-muted: #545c66;
+    --c-faint: #7a8089;
+    --c-accent: #8a6a22;
+    --c-accent-ink: #f4f2ec;
+    --c-accent-2: #186b56;
+    --c-accent-2-ink: #f4f2ec;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: #f4f2ec;
+  --c-surface: #ffffff;
+  --c-surface-2: #eae7de;
+  --c-line: rgb(20 24 29 / 0.1);
+  --c-line-strong: rgb(20 24 29 / 0.18);
+  --c-text: #14181d;
+  --c-muted: #545c66;
+  --c-faint: #7a8089;
+  --c-accent: #8a6a22;
+  --c-accent-ink: #f4f2ec;
+  --c-accent-2: #186b56;
+  --c-accent-2-ink: #f4f2ec;
+}
+
+/* Tokens exposed to Tailwind. `inline` makes utilities resolve straight to the
+   raw variables above, so a theme swap cascades without rebuilding anything. */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-2: var(--c-accent-2);
+  --color-accent-2-ink: var(--c-accent-2-ink);
+
+  --font-display: var(--font-display-stack);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+
+  --text-body: var(--t-body);
+  --text-step-1: var(--t-step-1);
+  --text-step-2: var(--t-step-2);
+  --text-step-3: var(--t-step-3);
+  --text-step-4: var(--t-step-4);
+  --text-step-5: var(--t-step-5);
+  --text-hero: var(--t-hero);
+
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --container-site: 75rem;
+
+  --ease-brand: var(--ease-out);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans-stack);
+    font-size: var(--t-body);
+    line-height: 1.6;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: var(--font-display-stack);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--c-accent);
+    color: var(--c-accent-ink);
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility site-container {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 0.4rem + 3vw, 3rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono-stack);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}

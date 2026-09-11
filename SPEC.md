@@ -98,13 +98,15 @@ Dark is the default. Light exists behind a toggle and is a real palette, not an 
 | `--line` | `rgba(237,238,241,.10)` | `rgba(20,24,29,.10)` | hairlines |
 | `--text` | `#EDEEF1` | `#14181D` | body copy |
 | `--muted` | `#99A1AC` | `#545C66` | secondary copy |
-| `--faint` | `#5C6470` | `#8A8F97` | numerals, meta |
+| `--faint` | `#5C6470` | `#7A8089` | large numerals and meta only, never body text |
 | `--accent` | `#D6A84C` | `#8A6A22` | brass: links, CTA, active state |
 | `--accent-ink` | `#0B0D10` | `#F4F2EC` | text on accent |
 | `--accent-2` | `#3FA08C` | `#186B56` | teal: tags, secondary signal |
 
 Brass carries the personality, teal carries meaning (stack tags). Every pair above clears 4.5:1 for
-body text and 3:1 for large text in both themes, and that gets verified, not assumed.
+body text and 3:1 for large text in both themes, and that gets verified, not assumed. The light
+`--faint` was darkened from `#8A8F97` to `#7A8089` during Task 1 because the original measured 2.9:1
+against the light background, below the 3:1 floor for large text.
 
 ### Typography
 

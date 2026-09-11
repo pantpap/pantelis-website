@@ -1,24 +1,34 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter([])],
+    }).compileComponents();
   });
 
-  it('should create the app', () => {
+  function render(): HTMLElement {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('creates the app', () => {
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, personal-web-site1');
+  it('renders a router outlet for routed page content', () => {
+    expect(render().querySelector('router-outlet')).toBeTruthy();
+  });
+
+  it('does not render the Angular starter scaffold', () => {
+    const el = render();
+    expect(el.textContent).not.toContain('Congratulations');
+    expect(el.querySelector('.angular-logo')).toBeNull();
+    expect(el.querySelector('.pill-group')).toBeNull();
   });
 });

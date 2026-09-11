@@ -60,7 +60,7 @@ T1 tokens + fonts
 ## Task List
 
 ### Phase 1: Foundation (T1–T7)
-- [ ] T1: Design tokens, fonts and Tailwind theme, scaffold removed
+- [x] T1: Design tokens, fonts and Tailwind theme, scaffold removed
 - [ ] T2: Routing skeleton with home and 404
 - [ ] T3: Static prerender build with `@angular/ssr`
 - [ ] T4: Header and footer shell

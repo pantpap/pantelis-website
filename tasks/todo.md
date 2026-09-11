@@ -15,19 +15,25 @@ checked at 320px, 375px, 768px, 1024px and 1440px, and no new accessibility regr
 the dark and light colour tokens as CSS custom properties, wire them into Tailwind v4 through
 `@theme`, load the three font families, and set base typography including fluid heading sizes.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Every token in the `SPEC.md` colour table exists for both themes and is reachable as a Tailwind
+- [x] Every token in the `SPEC.md` colour table exists for both themes and is reachable as a Tailwind
       utility.
-- [ ] Fraunces, Manrope and JetBrains Mono load with `font-display: swap` and a metric-matched
+- [x] Fraunces, Manrope and JetBrains Mono load with `font-display: swap` and a metric-matched
       fallback stack.
-- [ ] Headings use `clamp()`; body text is 16px minimum with 1.6 line-height.
-- [ ] The Angular scaffold markup, its inline styles and `src/app/app.css` are gone.
+- [x] Headings use `clamp()`; body text is 16px minimum with 1.6 line-height.
+- [x] The Angular scaffold markup, its inline styles and `src/app/app.css` are gone.
 
 **Verification:**
-- [ ] Tests pass: `npm test`
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: a throwaway element styled only with tokens renders correct colours in both
-      themes, confirming the token pipeline before anything is built on it.
+- [x] Tests pass: `npm test` (3 passed)
+- [x] Build succeeds: `npm run build` (200kB raw, 54kB transfer)
+- [x] Manual check: a throwaway element using `bg-surface text-muted font-display text-hero
+      rounded-card max-w-site` compiled to `var(--c-surface)`, `var(--c-muted)`,
+      `var(--font-display-stack)`, `var(--t-hero)` and `var(--container-site)`, confirming the token
+      pipeline. Light theme block present in the built stylesheet.
+
+**Note:** light `--faint` darkened to `#7A8089`; the spec value measured 2.9:1, under the 3:1 floor.
 
 **Dependencies:** None
 **Files likely touched:** `src/styles.css`, `src/index.html`, `src/app/app.html`, `src/app/app.ts`,
