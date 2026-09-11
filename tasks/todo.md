@@ -183,17 +183,19 @@ the system preference, plus a header toggle that switches it.
 **Description:** One IntersectionObserver directive that reveals an element and staggers its children
 when it enters the viewport, used by every section from Phase 2 onward.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Applying the directive fades and lifts the element once, never reversing on scroll back.
-- [ ] Children stagger by 60ms with a configurable input.
-- [ ] Under `prefers-reduced-motion: reduce` the element renders in its final state with no observer
+- [x] Applying the directive fades and lifts the element once, never reversing on scroll back.
+- [x] Children stagger by 60ms with a configurable input.
+- [x] Under `prefers-reduced-motion: reduce` the element renders in its final state with no observer
       created at all.
-- [ ] The observer disconnects after firing.
+- [x] The observer disconnects after firing.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering the intersection path and the reduced-motion path
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: with reduced motion on in the OS, content is immediately visible.
+- [x] Tests pass: `npm test` covering the intersection path and the reduced-motion path
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: with reduced motion on in the OS, content is immediately visible.
 
 **Dependencies:** Task 4
 **Files likely touched:** `src/app/core/motion/reveal.directive.ts`, `reveal.directive.spec.ts`,
@@ -203,14 +205,18 @@ when it enters the viewport, used by every section from Phase 2 onward.
 ---
 
 ### Checkpoint A: Foundation
-- [ ] `npm test` and `npm run build` both pass
-- [ ] `dist/` contains prerendered HTML with visible text
-- [ ] Header, footer, theme toggle and mobile menu verified at 320px and 1440px
-- [ ] Reviewed with Pantelis before section work starts
+- [x] `npm test` and `npm run build` both pass
+- [x] `dist/` contains prerendered HTML with visible text
+- [x] Header, footer, theme toggle and mobile menu verified at 320px and 1440px
+- [x] Reviewed with Pantelis before section work starts
 
 ---
 
 ## Phase 2: Content and home sections
+
+**Note:** The directive skips anything already on screen at init. That keeps prerendered above-the-fold content from flickering out during hydration and means a visitor without JavaScript never meets a hidden element, which the naive opacity-0-in-CSS approach would have broken.
+
+---
 
 ## Task 8: Content models and data files
 

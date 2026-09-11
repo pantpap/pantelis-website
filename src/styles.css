@@ -190,6 +190,45 @@
   }
 }
 
+/* Reveal-on-scroll. The attribute is added by the Reveal directive at runtime,
+   so prerendered HTML is never hidden from a visitor without JavaScript. */
+@layer base {
+  [data-reveal] > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal].is-revealed > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-reveal]:not(:has(> *)) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+  }
+
+  [data-reveal]:not(:has(> *)).is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] > *,
+    [data-reveal]:not(:has(> *)) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 @utility site-container {
   width: 100%;
   max-width: var(--container-site);

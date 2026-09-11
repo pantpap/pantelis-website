@@ -66,7 +66,7 @@ T1 tokens + fonts
 - [x] T4: Header and footer shell
 - [x] T5: Mobile overlay menu with focus management
 - [x] T6: Theme service and toggle
-- [ ] T7: Reveal-on-scroll directive
+- [x] T7: Reveal-on-scroll directive
 
 ### Checkpoint A: Foundation
 - [ ] `npm test` and `npm run build` both pass
