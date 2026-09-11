@@ -47,15 +47,17 @@ the dark and light colour tokens as CSS custom properties, wire them into Tailwi
 **Description:** Establish the route table with a home page component and a not-found page, both
 standalone and `OnPush`. Home is an empty container at this point; the sections arrive in Phase 2.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] `/` renders the home page component, any unknown path renders the 404 page.
-- [ ] The 404 page offers a link back to the home page.
-- [ ] Route definitions use lazy `loadComponent`.
+- [x] `/` renders the home page component, any unknown path renders the 404 page.
+- [x] The 404 page offers a link back to the home page.
+- [x] Route definitions use lazy `loadComponent`.
 
 **Verification:**
-- [ ] Tests pass: `npm test` including a routing test for a known and an unknown path
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: visiting `/nope` shows the 404 page.
+- [x] Tests pass: `npm test` including a routing test for a known and an unknown path
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: visiting `/nope` shows the 404 page.
 
 **Dependencies:** Task 1
 **Files likely touched:** `src/app/app.routes.ts`, `src/app/pages/home/home.ts`,
