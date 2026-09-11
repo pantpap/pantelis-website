@@ -76,7 +76,7 @@ T1 tokens + fonts
 
 ### Phase 2: Content and home sections (T8–T15)
 - [x] T8: Content models and data files
-- [ ] T9: Hero section
+- [x] T9: Hero section
 - [ ] T10: About section and stack marquee
 - [ ] T11: Skills section
 - [ ] T12: Work grid with category filter

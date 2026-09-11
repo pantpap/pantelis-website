@@ -1,0 +1,37 @@
+<section
+  class="site-container flex min-h-[100dvh] flex-col justify-center gap-8 pt-[calc(4rem+env(safe-area-inset-top))] pb-[calc(4rem+env(safe-area-inset-bottom))]"
+  aria-labelledby="hero-heading"
+>
+  <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+    <span>{{ profile.role }}</span>
+    <span aria-hidden="true" class="text-faint">/</span>
+    <span>{{ profile.location }}</span>
+  </p>
+
+  <h1 id="hero-heading" class="font-display text-hero">
+    {{ profile.name }}<span class="text-accent">.</span>
+  </h1>
+
+  <p class="max-w-[46ch] text-step-1 text-muted">{{ profile.tagline }}</p>
+
+  <ul class="flex flex-wrap items-center gap-x-3 gap-y-2">
+    @for (item of headline; track item) {
+      <li class="eyebrow rounded-pill border border-line px-3 py-1.5 text-text">{{ item }}</li>
+    }
+  </ul>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <a
+      [routerLink]="['/']"
+      fragment="work"
+      class="inline-flex min-h-11 items-center rounded-pill bg-accent px-6 font-medium text-accent-ink no-underline transition-opacity duration-200 hover:opacity-90"
+      >See the work</a
+    >
+    <a
+      [routerLink]="['/']"
+      fragment="contact"
+      class="inline-flex min-h-11 items-center rounded-pill border border-line px-6 font-medium no-underline transition-colors duration-200 hover:border-line-strong"
+      >Get in touch</a
+    >
+  </div>
+</section>
