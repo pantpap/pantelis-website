@@ -1,5 +1,6 @@
 @if (enabled()) {
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-[60] hidden md:block">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-[60] hidden transition-opacity duration-200 md:block"
+    [class.opacity-0]="!seen()">
     <span
       #dot
       data-cursor-dot

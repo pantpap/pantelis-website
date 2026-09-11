@@ -33,6 +33,8 @@ export class Cursor implements OnInit, OnDestroy {
 
   protected readonly enabled = signal(false);
   protected readonly over = signal(false);
+  /** Stays false until the pointer actually moves, so nothing sits at 0,0 on load. */
+  protected readonly seen = signal(false);
 
   private readonly onMove = (event: PointerEvent) => this.move(event);
   private readonly onOver = (event: Event) => this.hover(event, true);
@@ -62,6 +64,7 @@ export class Cursor implements OnInit, OnDestroy {
   }
 
   private move(event: PointerEvent): void {
+    this.seen.set(true);
     const transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
 
     const dot = this.dotRef()?.nativeElement;

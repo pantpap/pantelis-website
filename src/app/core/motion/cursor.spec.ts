@@ -94,4 +94,17 @@ describe('Cursor', () => {
     expect(removed).toContain('pointermove');
     expect(document.documentElement.hasAttribute('data-custom-cursor')).toBe(false);
   });
+
+  it('stays invisible until the pointer has actually moved', () => {
+    environment({ fine: true, reduced: false });
+    const el = render();
+    const layer = el.querySelector('[data-cursor-dot]')?.parentElement as HTMLElement;
+
+    expect(layer.classList.contains('opacity-0')).toBe(true);
+
+    document.dispatchEvent(new MouseEvent('pointermove', { clientX: 50, clientY: 50 }));
+    TestBed.tick();
+
+    expect(layer.classList.contains('opacity-0')).toBe(false);
+  });
 });
