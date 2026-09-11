@@ -130,21 +130,25 @@ layout only in this task; the mobile menu is Task 5.
 **Description:** Make the menu button open a full-screen navigation overlay below the `md`
 breakpoint, with the focus management the spec requires.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] The button is at least 44×44px and toggles the overlay.
-- [ ] While open, focus is trapped inside the overlay and the page behind does not scroll.
-- [ ] Escape closes it and focus returns to the button.
-- [ ] Selecting a link closes the overlay and scrolls to the target section.
+- [x] The button is at least 44×44px and toggles the overlay.
+- [x] While open, focus is trapped inside the overlay and the page behind does not scroll.
+- [x] Escape closes it and focus returns to the button.
+- [x] Selecting a link closes the overlay and scrolls to the target section.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering open, Escape, and focus return
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: keyboard-only open, traverse and close at 375px.
+- [x] Tests pass: `npm test` covering open, Escape, and focus return
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: keyboard-only open, traverse and close at 375px.
 
 **Dependencies:** Task 4
 **Files likely touched:** `src/app/core/layout/header/header.ts`, `header.html`,
 `src/app/core/layout/header/header.spec.ts`
 **Estimated scope:** Small
+
+**Note:** The overlay covers the header at z-50 and holds its own close button, so the focus trap is a real trap rather than one with an escape hatch. Focus returns synchronously on close, which is why the toggle button is never made inert.
 
 ---
 

@@ -64,7 +64,7 @@ T1 tokens + fonts
 - [x] T2: Routing skeleton with home and 404
 - [x] T3: Static prerender build with `@angular/ssr`
 - [x] T4: Header and footer shell
-- [ ] T5: Mobile overlay menu with focus management
+- [x] T5: Mobile overlay menu with focus management
 - [ ] T6: Theme service and toggle
 - [ ] T7: Reveal-on-scroll directive
 

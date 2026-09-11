@@ -1,6 +1,6 @@
 <a
   href="#main-content"
-  class="sr-only rounded-pill bg-accent px-4 py-2 font-medium text-accent-ink focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+  class="sr-only rounded-pill bg-accent px-4 py-2 font-medium text-accent-ink focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-60"
   >Skip to content</a
 >
 
@@ -8,7 +8,10 @@
   class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md supports-[backdrop-filter]:bg-bg/70"
 >
   <div class="site-container flex h-16 items-center justify-between gap-4">
-    <a routerLink="/" class="font-display text-step-1 no-underline" aria-label="Pantelis Papasavvas, home"
+    <a
+      routerLink="/"
+      class="font-display text-step-1 no-underline"
+      aria-label="Pantelis Papasavvas, home"
       >PP<span class="text-accent">.</span></a
     >
 
@@ -28,11 +31,13 @@
     </nav>
 
     <button
+      #menuToggle
       type="button"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-line md:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-line transition-colors duration-200 hover:border-line-strong md:hidden"
       aria-controls="mobile-menu"
       [attr.aria-expanded]="menuOpen()"
-      aria-label="Open menu"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
     >
       <span aria-hidden="true" class="relative block h-2.5 w-5">
         <span class="absolute inset-x-0 top-0 h-px bg-text"></span>
@@ -41,3 +46,42 @@
     </button>
   </div>
 </header>
+
+@if (menuOpen()) {
+  <div
+    #overlay
+    id="mobile-menu"
+    class="fixed inset-0 z-50 flex flex-col bg-bg md:hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+    (keydown)="trapFocus($event)"
+  >
+    <div class="site-container flex h-16 shrink-0 items-center justify-end">
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-line"
+        aria-label="Close menu"
+        (click)="closeMenu()"
+      >
+        <span aria-hidden="true" class="text-step-1 leading-none">&times;</span>
+      </button>
+    </div>
+
+    <nav aria-label="Sections" class="site-container flex-1 overflow-y-auto pb-16">
+      <ul class="flex flex-col gap-2">
+        @for (section of sections; track section.id) {
+          <li>
+            <a
+              [routerLink]="['/']"
+              [fragment]="section.id"
+              (click)="closeMenu()"
+              class="block border-b border-line py-4 font-display text-step-3 no-underline"
+              >{{ section.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+}
