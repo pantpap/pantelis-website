@@ -224,21 +224,25 @@ when it enters the viewport, used by every section from Phase 2 onward.
 the typed data files. Projects ship as clearly marked placeholders. Experience stays empty until real
 data arrives.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] `Project`, `ExperienceEntry`, `SkillGroup` and `Profile` interfaces exist and match `SPEC.md`.
-- [ ] Six placeholder projects exist with a single `// TODO: replace with real projects` marker.
-- [ ] No invented employer, client, testimonial or metric appears anywhere in the data.
-- [ ] A data test enforces unique kebab-case slugs and a non-empty summary and stack per project.
+- [x] `Project`, `ExperienceEntry`, `SkillGroup` and `Profile` interfaces exist and match `SPEC.md`.
+- [x] Six placeholder projects exist with a single `// TODO: replace with real projects` marker.
+- [x] No invented employer, client, testimonial or metric appears anywhere in the data.
+- [x] A data test enforces unique kebab-case slugs and a non-empty summary and stack per project.
 
 **Verification:**
-- [ ] Tests pass: `npm test` including the data integrity test
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: adding a duplicate slug makes the test fail.
+- [x] Tests pass: `npm test` including the data integrity test
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: adding a duplicate slug makes the test fail.
 
 **Dependencies:** Task 7
 **Files likely touched:** `src/app/models/`, `src/app/data/projects.ts`, `src/app/data/skills.ts`,
 `src/app/data/profile.ts`, `src/app/data/data.spec.ts`
 **Estimated scope:** Medium
+
+**Note:** Six placeholder projects describe generic engineering work, never a named client or a metric. Experience ships empty rather than guessing from the public LinkedIn profile, and the data test enforces newest-first ordering for when real entries arrive.
 
 ---
 

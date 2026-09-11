@@ -75,7 +75,7 @@ T1 tokens + fonts
 - [ ] Review with Pantelis before section work starts
 
 ### Phase 2: Content and home sections (T8–T15)
-- [ ] T8: Content models and data files
+- [x] T8: Content models and data files
 - [ ] T9: Hero section
 - [ ] T10: About section and stack marquee
 - [ ] T11: Skills section
