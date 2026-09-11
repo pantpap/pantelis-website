@@ -28,6 +28,13 @@ describe('app routes', () => {
     expect(link).toBeTruthy();
   });
 
+  it('exposes the not found page at an explicit path so it can be prerendered', async () => {
+    expect(routes.some((route) => route.path === '404')).toBe(true);
+
+    const harness = await RouterTestingHarness.create('/404');
+    expect((harness.routeNativeElement as HTMLElement).textContent).toContain('404');
+  });
+
   it('lazy loads every routed component', () => {
     for (const route of routes) {
       expect(route.loadComponent, `route ${route.path} should be lazy`).toBeDefined();

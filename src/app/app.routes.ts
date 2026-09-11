@@ -7,6 +7,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
+    // Explicit path so the static build emits a 404 file a host can point at.
+    path: '404',
+    title: 'Page not found — Pantelis Papasavvas',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
+  {
     path: '**',
     title: 'Page not found — Pantelis Papasavvas',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
