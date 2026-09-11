@@ -91,7 +91,7 @@ T1 tokens + fonts
 - [ ] Review with Pantelis before the journal is built
 
 ### Phase 3: Journal (T16–T18)
-- [ ] T16: Markdown build pipeline
+- [x] T16: Markdown build pipeline
 - [ ] T17: Blog list page and home journal section
 - [ ] T18: Blog detail page and prose styles
 

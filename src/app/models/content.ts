@@ -56,3 +56,17 @@ export interface Profile {
   readonly github: string | null;
   readonly cvPath: string | null;
 }
+
+export interface BlogPost {
+  /** URL segment, derived from the filename. */
+  readonly slug: string;
+  readonly title: string;
+  /** ISO date, YYYY-MM-DD. */
+  readonly date: string;
+  readonly excerpt: string;
+  readonly tags: readonly string[];
+  /** Whole minutes, never zero. */
+  readonly readingTime: number;
+  /** Rendered at build time, never parsed in the browser. */
+  readonly html: string;
+}

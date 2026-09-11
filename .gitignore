@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Generated from content/posts by scripts/build-content.mjs
+/src/app/data/posts.generated.ts

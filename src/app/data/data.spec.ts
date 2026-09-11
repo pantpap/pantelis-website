@@ -1,6 +1,7 @@
 import { EXPERIENCE } from './experience';
 import { PROFILE } from './profile';
 import { PROJECTS, PROJECTS_ARE_PLACEHOLDERS } from './projects';
+import { POSTS } from './posts.generated';
 import { SKILL_GROUPS } from './skills';
 
 describe('content data', () => {
@@ -89,6 +90,29 @@ describe('content data', () => {
         expect(entry.title.length).toBeGreaterThan(0);
         expect(entry.impact.length).toBeGreaterThan(0);
       }
+    });
+  });
+
+  describe('posts', () => {
+    it('generates a complete record for every post', () => {
+      for (const post of POSTS) {
+        expect(post.slug, post.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+        expect(post.title.length, post.slug).toBeGreaterThan(0);
+        expect(Number.isNaN(Date.parse(post.date)), post.slug).toBe(false);
+        expect(post.excerpt.length, post.slug).toBeGreaterThan(0);
+        expect(post.readingTime, post.slug).toBeGreaterThan(0);
+        expect(post.html, post.slug).toContain('<p>');
+      }
+    });
+
+    it('uses unique slugs', () => {
+      const slugs = POSTS.map((post) => post.slug);
+      expect(new Set(slugs).size).toBe(slugs.length);
+    });
+
+    it('orders posts newest first', () => {
+      const dates = POSTS.map((post) => Date.parse(post.date));
+      expect(dates).toEqual([...dates].sort((a, b) => b - a));
     });
   });
 });
