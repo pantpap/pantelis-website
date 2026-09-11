@@ -15,7 +15,7 @@
   @if (posts().length > 0) {
     <div>
       @for (post of posts(); track post.slug) {
-        <app-post-card class="block" [post]="post" />
+        <app-post-card class="block" [post]="post" [level]="2" />
       }
     </div>
   } @else {

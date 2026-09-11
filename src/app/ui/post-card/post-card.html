@@ -4,17 +4,27 @@
 >
   <p class="eyebrow flex flex-wrap items-center gap-x-3">
     <time [attr.datetime]="post().date">{{ post().date | date: 'd MMM yyyy' }}</time>
-    <span aria-hidden="true" class="text-faint">/</span>
+    <span aria-hidden="true" class="text-muted">/</span>
     <span>{{ post().readingTime }} min read</span>
   </p>
 
-  <h3 class="font-display text-step-2">
-    <a
-      [routerLink]="['/blog', post().slug]"
-      class="no-underline after:absolute after:inset-0 after:content-['']"
-      >{{ post().title }}</a
-    >
-  </h3>
+  @if (level() === 2) {
+    <h2 class="font-display text-step-2">
+      <a
+        [routerLink]="['/blog', post().slug]"
+        class="no-underline after:absolute after:inset-0 after:content-['']"
+        >{{ post().title }}</a
+      >
+    </h2>
+  } @else {
+    <h3 class="font-display text-step-2">
+      <a
+        [routerLink]="['/blog', post().slug]"
+        class="no-underline after:absolute after:inset-0 after:content-['']"
+        >{{ post().title }}</a
+      >
+    </h3>
+  }
 
   <p class="max-w-[60ch] text-muted">{{ post().excerpt }}</p>
 </article>

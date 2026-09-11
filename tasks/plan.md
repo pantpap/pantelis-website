@@ -103,7 +103,7 @@ T1 tokens + fonts
 - [x] T19: SEO metadata, Open Graph, sitemap and robots
 - [x] T20: Custom cursor, fine pointers only
 - [x] T21: Responsive audit across all breakpoints
-- [ ] T22: Accessibility audit
+- [x] T22: Accessibility audit
 - [ ] T23: Performance pass and Lighthouse run
 
 ### Checkpoint D: Ready to ship

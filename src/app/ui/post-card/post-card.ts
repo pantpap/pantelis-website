@@ -11,4 +11,6 @@ import { BlogPost } from '../../models/content';
 })
 export class PostCard {
   readonly post = input.required<BlogPost>();
+  /** 2 under a page h1, 3 under a section h2. Keeps the outline unbroken. */
+  readonly level = input<2 | 3>(3);
 }
