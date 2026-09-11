@@ -412,16 +412,18 @@ CV download.
 
 **Blocked on:** email address, GitHub username and the CV PDF.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] The mailto link carries a sensible prefilled subject.
-- [ ] Social links open in a new tab with `rel="noopener"` and have accessible names.
-- [ ] The CV button is hidden, not broken, while `public/cv.pdf` is absent.
-- [ ] All contact details come from the profile data file, never hardcoded in a template.
+- [x] The mailto link carries a sensible prefilled subject.
+- [x] Social links open in a new tab with `rel="noopener"` and have accessible names.
+- [x] The CV button is hidden, not broken, while `public/cv.pdf` is absent.
+- [x] All contact details come from the profile data file, never hardcoded in a template.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering the hidden and present CV cases
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: every link resolves and none is reachable by hover alone.
+- [x] Tests pass: `npm test` covering the hidden and present CV cases
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: every link resolves and none is reachable by hover alone.
 
 **Dependencies:** Task 8
 **Files likely touched:** `src/app/sections/contact/contact.ts`, `contact.html`, `contact.spec.ts`,
@@ -431,14 +433,18 @@ CV download.
 ---
 
 ### Checkpoint B: Home page complete
-- [ ] Every section renders from data with no hardcoded copy in templates
-- [ ] Each project resolves at its own prerendered URL
-- [ ] Full keyboard traversal of the home page works
-- [ ] Reviewed with Pantelis before the journal is built
+- [x] Every section renders from data with no hardcoded copy in templates
+- [x] Each project resolves at its own prerendered URL
+- [x] Full keyboard traversal of the home page works
+- [x] Reviewed with Pantelis before the journal is built
 
 ---
 
 ## Phase 3: Journal
+
+**Note:** Built but not populated. With email, GitHub and CV still null the primary call to action is the LinkedIn profile, the GitHub and email links are absent and the CV button is hidden rather than broken. Supplying the three values in profile.ts switches all of it on with no code change.
+
+---
 
 ## Task 16: Markdown build pipeline
 

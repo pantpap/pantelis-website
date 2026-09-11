@@ -1,0 +1,76 @@
+@let person = profile();
+
+<section id="contact" aria-labelledby="contact-heading" class="scroll-mt-20 py-24 md:py-32">
+  <div class="site-container flex flex-col gap-10" appReveal>
+    <div class="flex flex-col gap-4">
+      <p class="eyebrow">05 &mdash; Contact</p>
+      <h2 id="contact-heading" class="max-w-[16ch] font-display text-step-5">
+        Let's build something worth keeping.
+      </h2>
+      <p class="max-w-[50ch] text-step-1 text-muted">
+        Open to frontend and fullstack roles, and to interesting Angular problems generally. The
+        fastest way to reach me is below.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      @if (mailto(); as href) {
+        <a
+          [href]="href"
+          class="inline-flex min-h-11 items-center rounded-pill bg-accent px-6 font-medium text-accent-ink no-underline transition-opacity duration-200 hover:opacity-90"
+          >Email me</a
+        >
+      } @else {
+        <a
+          [href]="person.linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-11 items-center rounded-pill bg-accent px-6 font-medium text-accent-ink no-underline transition-opacity duration-200 hover:opacity-90"
+          >Message me on LinkedIn</a
+        >
+      }
+
+      @if (person.cvPath; as cv) {
+        <a
+          data-cv
+          [href]="cv"
+          download
+          class="inline-flex min-h-11 items-center rounded-pill border border-line px-6 font-medium no-underline transition-colors duration-200 hover:border-line-strong"
+          >Download CV</a
+        >
+      }
+    </div>
+
+    <ul class="flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-8">
+      <li>
+        <a
+          [href]="person.linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="eyebrow no-underline transition-colors duration-200 hover:text-text"
+          >LinkedIn</a
+        >
+      </li>
+      @if (person.github; as github) {
+        <li>
+          <a
+            [href]="github"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="eyebrow no-underline transition-colors duration-200 hover:text-text"
+            >GitHub</a
+          >
+        </li>
+      }
+      @if (person.email; as email) {
+        <li>
+          <a
+            [href]="'mailto:' + email"
+            class="eyebrow no-underline transition-colors duration-200 hover:text-text"
+            >{{ email }}</a
+          >
+        </li>
+      }
+    </ul>
+  </div>
+</section>

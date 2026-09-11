@@ -82,7 +82,7 @@ T1 tokens + fonts
 - [x] T12: Work grid with category filter
 - [x] T13: Work detail route
 - [x] T14: Experience timeline
-- [ ] T15: Contact section
+- [x] T15: Contact section
 
 ### Checkpoint B: Home page complete
 - [ ] Every home section renders from data with no hardcoded copy in templates

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { PROFILE } from '../../../data/profile';
 import { Footer } from './footer';
 
 describe('Footer', () => {
@@ -16,5 +17,9 @@ describe('Footer', () => {
     const text = render().textContent ?? '';
     expect(text).toContain('Pantelis Papasavvas');
     expect(text).toContain(String(new Date().getFullYear()));
+  });
+
+  it('links to the LinkedIn profile from the data file', () => {
+    expect(render().querySelector(`a[href="${PROFILE.linkedin}"]`)).toBeTruthy();
   });
 });
