@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SeoService } from '../../core/seo/seo.service';
+import { SITE } from '../../core/seo/site.config';
 import { About } from '../../sections/about/about';
 import { Contact } from '../../sections/contact/contact';
 import { Experience } from '../../sections/experience/experience';
@@ -13,4 +15,12 @@ import { Work } from '../../sections/work/work';
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Home {}
+export class Home {
+  constructor() {
+    inject(SeoService).apply({
+      title: SITE.name,
+      description: SITE.description,
+      path: '/',
+    });
+  }
+}

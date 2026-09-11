@@ -546,21 +546,25 @@ generated `sitemap.xml` and `robots.txt`.
 
 **Blocked on:** the domain name.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Every prerendered page has a unique title, description and canonical URL in its HTML source.
-- [ ] Open Graph and Twitter card tags reference an image that exists.
-- [ ] `sitemap.xml` lists every prerendered route and is generated, not hand-maintained.
-- [ ] `robots.txt` allows crawling and points at the sitemap.
+- [x] Every prerendered page has a unique title, description and canonical URL in its HTML source.
+- [x] Open Graph and Twitter card tags reference an image that exists.
+- [x] `sitemap.xml` lists every prerendered route and is generated, not hand-maintained.
+- [x] `robots.txt` allows crawling and points at the sitemap.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering per-route metadata
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: inspect three built HTML files and confirm the titles differ.
+- [x] Tests pass: `npm test` covering per-route metadata
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: inspect three built HTML files and confirm the titles differ.
 
 **Dependencies:** Task 18
 **Files likely touched:** `src/app/core/seo/seo.service.ts`, `seo.service.spec.ts`,
 `scripts/build-content.mjs`, `public/robots.txt`, `src/app/app.routes.ts`
 **Estimated scope:** Medium
+
+**Note:** Two placeholders remain, both single-line swaps in site.config.ts. The origin is https://example.com until the domain is chosen, and the Open Graph image is an SVG: it exists and is referenced correctly, but Twitter, LinkedIn and Facebook ignore SVG, so a 1200x630 PNG is still needed. The sitemap is generated from what the build actually prerendered, so it cannot list a route that does not exist.
 
 ---
 

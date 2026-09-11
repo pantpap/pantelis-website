@@ -100,7 +100,7 @@ T1 tokens + fonts
 - [ ] Post pages read correctly with JavaScript disabled
 
 ### Phase 4: Polish and verification (T19–T23)
-- [ ] T19: SEO metadata, Open Graph, sitemap and robots
+- [x] T19: SEO metadata, Open Graph, sitemap and robots
 - [ ] T20: Custom cursor, fine pointers only
 - [ ] T21: Responsive audit across all breakpoints
 - [ ] T22: Accessibility audit

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SeoService } from '../../core/seo/seo.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -7,4 +8,12 @@ import { RouterLink } from '@angular/router';
   templateUrl: './not-found.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFound {}
+export class NotFound {
+  constructor() {
+    inject(SeoService).apply({
+      title: 'Page not found',
+      description: 'This page does not exist.',
+      path: '/404',
+    });
+  }
+}

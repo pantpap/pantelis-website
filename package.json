@@ -10,7 +10,9 @@
     "content": "node scripts/build-content.mjs",
     "prestart": "npm run content",
     "prebuild": "npm run content",
-    "pretest": "npm run content"
+    "pretest": "npm run content",
+    "sitemap": "node scripts/build-sitemap.mjs",
+    "postbuild": "npm run sitemap"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
