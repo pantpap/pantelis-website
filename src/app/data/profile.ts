@@ -1,6 +1,5 @@
 import { Profile } from '../models/content';
 
-// TODO(T15): email, github and cvPath stay null until Pantelis supplies them.
 export const PROFILE: Profile = {
   name: 'Pantelis Papasavvas',
   role: 'Frontend Engineer',
@@ -11,7 +10,7 @@ export const PROFILE: Profile = {
     'When a feature needs a service behind it, I write it in NestJS rather than waiting for someone else to. That makes me useful across a feature rather than only at its edge.',
   ],
   linkedin: 'https://www.linkedin.com/in/pantelis-papasavvas/',
-  email: null,
-  github: null,
-  cvPath: null,
+  email: 'pantpap@gmail.com',
+  github: 'https://github.com/pantpap',
+  cvPath: 'cv.pdf',
 };

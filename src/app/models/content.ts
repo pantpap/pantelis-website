@@ -36,8 +36,9 @@ export interface SkillGroup {
 export interface ExperienceEntry {
   readonly company: string;
   readonly title: string;
-  readonly location: string;
-  /** ISO date, YYYY-MM. */
+  /** Omitted when the CV does not record it. Nothing here is guessed. */
+  readonly location?: string;
+  /** ISO date: YYYY or YYYY-MM. */
   readonly start: string;
   /** ISO date, or null while the role is current. */
   readonly end: string | null;

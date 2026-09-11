@@ -401,7 +401,7 @@ links, with a 404 for unknown slugs.
 `experience.spec.ts`, `src/app/data/experience.ts`, `src/app/pages/home/home.html`
 **Estimated scope:** Medium
 
-**Note:** Built but not populated. The experience data file is still empty by design, so the section renders nothing on the live page and the nav link to it currently scrolls past. Both states are tested. Send the companies, titles, dates and one line of impact each and the section appears with no code change.
+**Note:** Populated on 2026-09-11 from the CV in public/cv.pdf: ten roles from 2006 to now, years only because that is the granularity the CV uses. Location is optional in the model and omitted, since the CV does not record it per role.
 
 ---
 
@@ -442,7 +442,7 @@ CV download.
 
 ## Phase 3: Journal
 
-**Note:** Built but not populated. With email, GitHub and CV still null the primary call to action is the LinkedIn profile, the GitHub and email links are absent and the CV button is hidden rather than broken. Supplying the three values in profile.ts switches all of it on with no code change.
+**Note:** Populated on 2026-09-11. Email from the CV, GitHub handle pantpap, and the CV itself copied to public/cv.pdf, so the mailto, the GitHub link and the download button are all live.
 
 ---
 

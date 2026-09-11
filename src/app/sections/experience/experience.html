@@ -26,7 +26,11 @@
 
             <div class="lg:col-span-5">
               <h3 class="font-display text-step-2">{{ entry.title }}</h3>
-              <p class="mt-2 text-muted">{{ entry.company }} &middot; {{ entry.location }}</p>
+              <p class="mt-2 text-muted">
+                {{ entry.company }}@if (entry.location) {
+                  <span> &middot; {{ entry.location }}</span>
+                }
+              </p>
             </div>
 
             <p class="text-muted lg:col-span-4">{{ entry.impact }}</p>

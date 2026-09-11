@@ -57,7 +57,7 @@ describe('Experience', () => {
 
     expect(times.length).toBeGreaterThan(0);
     for (const time of times) {
-      expect(time.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}$/);
+      expect(time.getAttribute('datetime')).toMatch(/^\d{4}(-\d{2})?$/);
     }
   });
 
@@ -74,5 +74,29 @@ describe('Experience', () => {
 
   it('anchors the section so the nav can reach it', () => {
     expect(render(ENTRIES).querySelector('section#experience')).toBeTruthy();
+  });
+
+  it('renders a year-only entry without inventing a month', () => {
+    const el = render([
+      {
+        company: 'Year Only',
+        title: 'Engineer',
+        start: '2019',
+        end: '2024',
+        impact: 'Did the work.',
+      },
+    ]);
+
+    const times = Array.from(el.querySelectorAll('time'));
+    expect(times.map((t) => t.textContent?.trim())).toEqual(['2019', '2024']);
+  });
+
+  it('omits the location when the data does not carry one', () => {
+    const el = render([
+      { company: 'No Location', title: 'Engineer', start: '2019', end: null, impact: 'Work.' },
+    ]);
+
+    expect(el.textContent).toContain('No Location');
+    expect(el.textContent).not.toContain('·');
   });
 });
