@@ -1,0 +1,26 @@
+@if (recent().length > 0) {
+  <section id="journal" aria-labelledby="journal-heading" class="scroll-mt-20 py-24 md:py-32">
+    <div class="site-container">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <p class="eyebrow">06 &mdash; Journal</p>
+          <h2 id="journal-heading" class="max-w-[18ch] font-display text-step-4">
+            Notes from the work.
+          </h2>
+        </div>
+
+        <a
+          routerLink="/blog"
+          class="eyebrow no-underline transition-colors duration-200 hover:text-text"
+          >All posts &rarr;</a
+        >
+      </div>
+
+      <div class="mt-10" appReveal [appRevealStagger]="80">
+        @for (post of recent(); track post.slug) {
+          <app-post-card class="block" [post]="post" />
+        }
+      </div>
+    </div>
+  </section>
+}

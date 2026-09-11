@@ -1,0 +1,20 @@
+<article
+  data-post-card
+  class="group relative flex h-full flex-col gap-4 border-t border-line py-8 transition-colors duration-300 hover:border-line-strong"
+>
+  <p class="eyebrow flex flex-wrap items-center gap-x-3">
+    <time [attr.datetime]="post().date">{{ post().date | date: 'd MMM yyyy' }}</time>
+    <span aria-hidden="true" class="text-faint">/</span>
+    <span>{{ post().readingTime }} min read</span>
+  </p>
+
+  <h3 class="font-display text-step-2">
+    <a
+      [routerLink]="['/blog', post().slug]"
+      class="no-underline after:absolute after:inset-0 after:content-['']"
+      >{{ post().title }}</a
+    >
+  </h3>
+
+  <p class="max-w-[60ch] text-muted">{{ post().excerpt }}</p>
+</article>

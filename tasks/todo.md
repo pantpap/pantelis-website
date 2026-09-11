@@ -481,20 +481,24 @@ to HTML and writes a typed generated module. Wired as a prebuild and prestart st
 **Description:** The `/blog` index listing all posts newest first, plus the home section showing the
 three most recent.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Posts render from the generated module, sorted by date descending.
-- [ ] The home journal section links through to the full index.
-- [ ] With no posts the section is omitted rather than showing an empty state on the home page.
+- [x] Posts render from the generated module, sorted by date descending.
+- [x] The home journal section links through to the full index.
+- [x] With no posts the section is omitted rather than showing an empty state on the home page.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering ordering and the empty case
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: cards are readable and tappable at 320px.
+- [x] Tests pass: `npm test` covering ordering and the empty case
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: cards are readable and tappable at 320px.
 
 **Dependencies:** Task 16
 **Files likely touched:** `src/app/pages/blog-list/blog-list.ts`, `blog-list.html`,
 `src/app/sections/journal/journal.ts`, `journal.html`, `src/app/app.routes.ts`
 **Estimated scope:** Medium
+
+**Note:** The home section sorts and slices independently of the generated file's order, so it stays correct even if the build script's ordering ever changes. Both the list page and the home section share one post card component.
 
 ---
 

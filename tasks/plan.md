@@ -92,7 +92,7 @@ T1 tokens + fonts
 
 ### Phase 3: Journal (T16–T18)
 - [x] T16: Markdown build pipeline
-- [ ] T17: Blog list page and home journal section
+- [x] T17: Blog list page and home journal section
 - [ ] T18: Blog detail page and prose styles
 
 ### Checkpoint C: Journal

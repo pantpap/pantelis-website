@@ -7,6 +7,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
   {
+    path: 'blog',
+    title: 'Journal — Pantelis Papasavvas',
+    loadComponent: () => import('./pages/blog-list/blog-list').then((m) => m.BlogList),
+  },
+  {
     path: 'work/:slug',
     loadComponent: () => import('./pages/work-detail/work-detail').then((m) => m.WorkDetail),
   },

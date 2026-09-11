@@ -1,0 +1,24 @@
+<main id="main-content" class="site-container py-20 md:py-28">
+  <a routerLink="/" class="eyebrow no-underline transition-colors duration-200 hover:text-text"
+    >&larr; Home</a
+  >
+
+  <header class="mt-10 flex flex-col gap-5 pb-6">
+    <p class="eyebrow">Journal</p>
+    <h1 class="max-w-[16ch] font-display text-step-5">Notes from the work.</h1>
+    <p class="max-w-[55ch] text-step-1 text-muted">
+      Short pieces about Angular, the parts of a codebase that age badly, and what I would do
+      differently next time.
+    </p>
+  </header>
+
+  @if (posts().length > 0) {
+    <div>
+      @for (post of posts(); track post.slug) {
+        <app-post-card class="block" [post]="post" />
+      }
+    </div>
+  } @else {
+    <p class="border-t border-line py-8 text-muted">Nothing published yet.</p>
+  }
+</main>
