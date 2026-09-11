@@ -1,0 +1,35 @@
+@let current = post();
+
+@if (current) {
+  <main id="main-content" class="site-container py-20 md:py-28">
+    <a routerLink="/blog" class="eyebrow no-underline transition-colors duration-200 hover:text-text"
+      >&larr; All posts</a
+    >
+
+    <header class="mt-10 flex flex-col gap-5 border-b border-line pb-10">
+      <p class="eyebrow flex flex-wrap items-center gap-x-3">
+        <time [attr.datetime]="current.date">{{ current.date | date: 'd MMMM yyyy' }}</time>
+        <span aria-hidden="true" class="text-faint">/</span>
+        <span>{{ current.readingTime }} min read</span>
+      </p>
+
+      <h1 class="max-w-[20ch] font-display text-step-5">{{ current.title }}</h1>
+
+      @if (current.tags.length > 0) {
+        <ul class="flex flex-wrap gap-2">
+          @for (tag of current.tags; track tag) {
+            <li
+              class="rounded-pill border border-line px-3 py-1.5 font-mono text-xs text-accent-2"
+            >
+              {{ tag }}
+            </li>
+          }
+        </ul>
+      }
+    </header>
+
+    <div data-prose class="prose mt-12" [innerHTML]="current.html"></div>
+  </main>
+} @else {
+  <app-not-found />
+}

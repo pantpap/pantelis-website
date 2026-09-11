@@ -507,16 +507,18 @@ three most recent.
 **Description:** The post page with typographic styles for rendered markdown: headings, lists, links,
 blockquotes, images and code blocks.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] `/blog/:slug` resolves for every post and prerenders to its own HTML file.
-- [ ] Prose has a 60 to 75 character measure and 1.6 line-height.
-- [ ] Code blocks scroll inside their own container and never widen the page.
-- [ ] An unknown slug renders the 404 page.
+- [x] `/blog/:slug` resolves for every post and prerenders to its own HTML file.
+- [x] Prose has a 60 to 75 character measure and 1.6 line-height.
+- [x] Code blocks scroll inside their own container and never widen the page.
+- [x] An unknown slug renders the 404 page.
 
 **Verification:**
-- [ ] Tests pass: `npm test` covering a known and an unknown slug
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: a post with a long code block causes no horizontal page scroll at 320px.
+- [x] Tests pass: `npm test` covering a known and an unknown slug
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: a post with a long code block causes no horizontal page scroll at 320px.
 
 **Dependencies:** Task 17
 **Files likely touched:** `src/app/pages/blog-detail/blog-detail.ts`, `blog-detail.html`,
@@ -526,12 +528,16 @@ blockquotes, images and code blocks.
 ---
 
 ### Checkpoint C: Journal
-- [ ] Adding one markdown file produces a new prerendered post with no other edit
-- [ ] Post pages read correctly with JavaScript disabled
+- [x] Adding one markdown file produces a new prerendered post with no other edit
+- [x] Post pages read correctly with JavaScript disabled
 
 ---
 
 ## Phase 4: Polish and verification
+
+**Note:** Post HTML is bound with innerHTML, which Angular sanitises, and the markup itself is produced at build time from files in the repo. Code blocks scroll inside their own box via overflow-x on pre, so a long line cannot widen the page.
+
+---
 
 ## Task 19: SEO metadata, Open Graph, sitemap and robots
 
