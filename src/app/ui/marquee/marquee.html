@@ -1,0 +1,17 @@
+<div
+  aria-hidden="true"
+  data-marquee
+  class="group flex overflow-hidden border-y border-line py-5 select-none"
+  [style.--marquee-duration.s]="duration()"
+>
+  @for (copy of [0, 1]; track copy) {
+    <ul data-marquee-track class="flex shrink-0 items-center gap-10 pr-10">
+      @for (item of items(); track item) {
+        <li class="flex items-center gap-10 font-display text-step-2 whitespace-nowrap">
+          {{ item }}
+          <span class="text-accent">&#9679;</span>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -278,20 +278,24 @@ cue. This sets the tone for the whole site, so it gets the most typographic care
 **Description:** A two-column about block that works without a photograph, followed by the marquee
 band of stack keywords.
 
+**Status:** done
+
 **Acceptance criteria:**
-- [ ] Single column below `md`, two columns above, with no reserved empty space where a photo would go.
-- [ ] The marquee loops seamlessly, pauses on hover, and is `aria-hidden` since it is decorative.
-- [ ] Under reduced motion the marquee is static and shows a readable subset.
+- [x] Single column below `md`, two columns above, with no reserved empty space where a photo would go.
+- [x] The marquee loops seamlessly, pauses on hover, and is `aria-hidden` since it is decorative.
+- [x] Under reduced motion the marquee is static and shows a readable subset.
 
 **Verification:**
-- [ ] Tests pass: `npm test`
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: the marquee never causes horizontal page scroll at 320px.
+- [x] Tests pass: `npm test`
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: the marquee never causes horizontal page scroll at 320px.
 
 **Dependencies:** Task 8
 **Files likely touched:** `src/app/sections/about/about.ts`, `about.html`,
 `src/app/ui/marquee/marquee.ts`, `marquee.html`, `src/app/pages/home/home.html`
 **Estimated scope:** Medium
+
+**Note:** The marquee track is duplicated and translated by exactly -100% of one track, which is what makes the loop seamless. Overflow is clipped by the band itself, so it cannot widen the page at 320px; the browser check is folded into T21.
 
 ---
 

@@ -229,6 +229,34 @@
   }
 }
 
+/* Decorative marquee band. Pauses on hover, and holds still when the visitor
+   asks for reduced motion, where the overflow simply shows a readable subset. */
+@layer base {
+  [data-marquee] [data-marquee-track] {
+    animation: marquee-scroll var(--marquee-duration, 38s) linear infinite;
+  }
+
+  [data-marquee]:hover [data-marquee-track],
+  [data-marquee]:focus-within [data-marquee-track] {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-marquee] [data-marquee-track] {
+      animation: none;
+    }
+  }
+}
+
 @utility site-container {
   width: 100%;
   max-width: var(--container-site);
