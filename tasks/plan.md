@@ -65,7 +65,7 @@ T1 tokens + fonts
 - [x] T3: Static prerender build with `@angular/ssr`
 - [x] T4: Header and footer shell
 - [x] T5: Mobile overlay menu with focus management
-- [ ] T6: Theme service and toggle
+- [x] T6: Theme service and toggle
 - [ ] T7: Reveal-on-scroll directive
 
 ### Checkpoint A: Foundation

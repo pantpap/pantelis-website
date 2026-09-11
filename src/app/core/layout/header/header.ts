@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeService } from '../../theme/theme.service';
 
 export interface NavSection {
   readonly id: string;
@@ -37,8 +38,15 @@ export class Header {
   private readonly toggleRef = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
   private readonly overlayRef = viewChild<ElementRef<HTMLElement>>('overlay');
 
+  private readonly themeService = inject(ThemeService);
+
   protected readonly sections = NAV_SECTIONS;
+  protected readonly theme = this.themeService.theme;
   protected readonly menuOpen = signal(false);
+
+  protected toggleTheme(): void {
+    this.themeService.toggle();
+  }
 
   protected toggleMenu(): void {
     this.menuOpen() ? this.closeMenu() : this.openMenu();

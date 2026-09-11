@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { ThemeService } from '../../theme/theme.service';
 import { Header, NAV_SECTIONS } from './header';
 
 describe('Header', () => {
@@ -115,6 +116,31 @@ describe('Header', () => {
       fixture.detectChanges();
 
       expect(document.activeElement).toBe(focusable[0]);
+    });
+  });
+
+  describe('theme toggle', () => {
+    function themeButton(el: HTMLElement): HTMLButtonElement {
+      return el.querySelector('button[data-theme-toggle]') as HTMLButtonElement;
+    }
+
+    it('names the action it performs, not just the icon', () => {
+      const el = render();
+      const theme = TestBed.inject(ThemeService);
+      const target = theme.theme() === 'dark' ? 'light' : 'dark';
+
+      expect(themeButton(el).getAttribute('aria-label')?.toLowerCase()).toContain(target);
+    });
+
+    it('flips the active theme when pressed', () => {
+      const el = render();
+      const theme = TestBed.inject(ThemeService);
+      const before = theme.theme();
+
+      themeButton(el).click();
+      fixture.detectChanges();
+
+      expect(theme.theme()).not.toBe(before);
     });
   });
 });
