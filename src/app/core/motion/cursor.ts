@@ -37,8 +37,7 @@ export class Cursor implements OnInit, OnDestroy {
   protected readonly seen = signal(false);
 
   private readonly onMove = (event: PointerEvent) => this.move(event);
-  private readonly onOver = (event: Event) => this.hover(event, true);
-  private readonly onOut = (event: Event) => this.hover(event, false);
+  private readonly onOver = (event: Event) => this.hover(event);
 
   ngOnInit(): void {
     if (!this.isBrowser || !this.eligible()) {
@@ -48,8 +47,7 @@ export class Cursor implements OnInit, OnDestroy {
     this.enabled.set(true);
     this.document.documentElement.setAttribute('data-custom-cursor', '');
     this.document.addEventListener('pointermove', this.onMove, { passive: true });
-    // this.document.addEventListener('pointerover', this.onOver, { passive: true });
-    this.document.addEventListener('pointerout', this.onOut, { passive: true });
+    this.document.addEventListener('pointerover', this.onOver, { passive: true });
   }
 
   ngOnDestroy(): void {
@@ -58,31 +56,30 @@ export class Cursor implements OnInit, OnDestroy {
     }
 
     this.document.removeEventListener('pointermove', this.onMove);
-    // this.document.removeEventListener('pointerover', this.onOver);
-    this.document.removeEventListener('pointerout', this.onOut);
+    this.document.removeEventListener('pointerover', this.onOver);
     this.document.documentElement.removeAttribute('data-custom-cursor');
   }
 
   private move(event: PointerEvent): void {
     this.seen.set(true);
-    const transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    // `translate`, not `transform`: the ring's `scale` would multiply a transform offset.
+    const position = `${event.clientX}px ${event.clientY}px`;
 
     const dot = this.dotRef()?.nativeElement;
     const ring = this.ringRef()?.nativeElement;
 
     if (dot) {
-      dot.style.transform = transform;
+      dot.style.translate = position;
     }
     if (ring) {
-      ring.style.transform = transform;
+      ring.style.translate = position;
     }
   }
 
-  private hover(event: Event, entering: boolean): void {
+  /** Decided on every entry, so a link removed under the pointer cannot leave the ring grown. */
+  private hover(event: Event): void {
     const target = event.target as Element | null;
-    if (target?.closest?.(INTERACTIVE)) {
-      this.over.set(entering);
-    }
+    this.over.set(!!target?.closest?.(INTERACTIVE));
   }
 
   private eligible(): boolean {

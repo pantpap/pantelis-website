@@ -132,6 +132,39 @@ carry tight tracking and a 0.95 line-height; body never does.
 - `prefers-reduced-motion: reduce` disables reveal, marquee and cursor, and renders the final state
   immediately. This is a hard requirement, not a nicety.
 
+### Cursor hover state
+
+Status: **done** (2026-12-16)
+
+**Objective:** the outer ring grows over anything clickable, so a visitor can tell there is an action
+there.
+
+**Behaviour**
+
+- Interactive means `a, button, [role="button"], input, select, textarea, summary`, including any
+  element nested inside one.
+- Over an interactive element the ring scales from 40px to 60px (1.5x) with the existing 300ms
+  ease-out. It returns to 40px on leaving.
+- The dot keeps its size and stays visible, so the exact click point is never lost.
+- The ring stays centred on the pointer while scaled, anywhere in the viewport.
+- The ring resets when the element under the pointer disappears, such as after a route change, no
+  later than the next time the pointer enters a non-interactive element.
+- The existing gates are unchanged: fine pointer only, off under reduced motion, focus ring untouched.
+
+**Implementation constraint:** position the dot and ring with the CSS `translate` property, not
+`transform`. Tailwind v4 `scale-*` sets the separate `scale` property, which is applied outside
+`transform` and therefore multiplies the pointer offset, throwing the ring away from the pointer.
+
+**Files:** `src/app/core/motion/cursor.ts`, `cursor.html`, `cursor.spec.ts`. No new dependencies.
+
+**Done when**
+
+- Unit tests cover: grow on a link, grow on a child of a link, reset on leaving, reset without a
+  `pointerout`, listeners removed on destroy.
+- In a real browser at 1440px, the centre of the scaled ring is within 1px of the pointer once the
+  transition settles, checked near the top left and the bottom right.
+- `npm test` and `npm run build` pass.
+
 ### Responsive behaviour
 
 Full responsiveness is a requirement, not a finishing touch. The site is built mobile-first: the base

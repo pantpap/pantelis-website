@@ -71,15 +71,15 @@ describe('Cursor', () => {
     expect(document.documentElement.getAttribute('data-custom-cursor')).toBe('');
   });
 
-  it('follows the pointer with a transform, never with layout', () => {
+  it('follows the pointer with translate, never with layout', () => {
     environment({ fine: true, reduced: false });
     const el = render();
 
     document.dispatchEvent(new MouseEvent('pointermove', { clientX: 120, clientY: 80 }));
 
     const dot = el.querySelector('[data-cursor-dot]') as HTMLElement;
-    expect(dot.style.transform).toContain('120');
-    expect(dot.style.transform).toContain('80');
+    expect(dot.style.translate).toContain('120');
+    expect(dot.style.translate).toContain('80');
     expect(dot.style.left).toBe('');
     expect(dot.style.top).toBe('');
   });
@@ -92,6 +92,7 @@ describe('Cursor', () => {
     fixture.destroy();
 
     expect(removed).toContain('pointermove');
+    expect(removed).toContain('pointerover');
     expect(document.documentElement.hasAttribute('data-custom-cursor')).toBe(false);
   });
 
@@ -106,5 +107,46 @@ describe('Cursor', () => {
     TestBed.tick();
 
     expect(layer.classList.contains('opacity-0')).toBe(false);
+  });
+
+  describe('over something clickable', () => {
+    let host: HTMLElement;
+
+    beforeEach(() => {
+      host = document.createElement('div');
+      host.innerHTML = '<a href="#x"><span>link</span></a><button>go</button><p>text</p>';
+      document.body.appendChild(host);
+    });
+
+    afterEach(() => host.remove());
+
+    function enter(selector: string): void {
+      host.querySelector(selector)!.dispatchEvent(new MouseEvent('pointerover', { bubbles: true }));
+      TestBed.tick();
+    }
+
+    it.each(['a', 'a span', 'button'])('grows the ring and keeps the dot over "%s"', (selector) => {
+      environment({ fine: true, reduced: false });
+      const el = render();
+      const ring = el.querySelector('[data-cursor-ring]') as HTMLElement;
+      const dot = el.querySelector('[data-cursor-dot]') as HTMLElement;
+
+      expect(ring.classList.contains('scale-150')).toBe(false);
+      enter(selector);
+
+      expect(ring.classList.contains('scale-150')).toBe(true);
+      expect(dot.classList.contains('scale-0')).toBe(false);
+    });
+
+    it('shrinks back on plain content, even when the link vanished without a pointerout', () => {
+      environment({ fine: true, reduced: false });
+      const ring = render().querySelector('[data-cursor-ring]') as HTMLElement;
+
+      enter('a');
+      host.querySelector('a')!.remove();
+      enter('p');
+
+      expect(ring.classList.contains('scale-150')).toBe(false);
+    });
   });
 });
